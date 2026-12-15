@@ -243,6 +243,21 @@ resource "aws_elastic_beanstalk_environment" "uat" {
     value     = "nabsandboxdemo040001001"
   }
 
+  # The origin the card form may be created for: the UAT client portal's address, with no path. Without it the card page
+  # fails with a 500.
+  setting {
+    namespace = "aws:elasticbeanstalk:application:environment"
+    name      = "Cybersource__AllowedTargetOrigins"
+    value     = "https://uat.client.prestigeinhomecare.com.au"
+  }
+
+  # The KMS key that encrypts a client's bank account details (stacks/bank-account-kms/uat).
+  setting {
+    namespace = "aws:elasticbeanstalk:application:environment"
+    name      = "BankAccount__KeyAlias"
+    value     = "alias/prestige-bank-account-uat"
+  }
+
   # Secrets: Elastic Beanstalk reads these from SSM when the instance starts. Only the ARN is stored here.
   setting {
     namespace = "aws:elasticbeanstalk:application:environmentsecrets"
