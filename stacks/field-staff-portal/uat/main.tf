@@ -24,6 +24,11 @@ module "field_staff_portal" {
   eb_environment_name   = "paf-fieldstaffportal-reactapp-uat"
   create_eb_application = true
 
+  # The module's default is t3.micro (1 GiB, no swap). On 15 Dec 2026 a deploy stalled there: the build ran one core flat out
+  # for 20 minutes, the instance stopped answering Beanstalk and SSM, and the deploy timed out. One change at a time, so this is
+  # only a size increase. Revert to the default if it turns out not to be memory.
+  instance_type = "t3.small"
+
   # Plain configuration. Not secret, so it lives here where changes are reviewed in git.
   # Each backend address must end with a slash (the portal's API client depends on it).
   environment_properties = {
