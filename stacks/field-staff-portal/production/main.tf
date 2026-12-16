@@ -21,6 +21,12 @@ module "field_staff_portal" {
   eb_environment_name   = "paf-fieldstaffportal-reactapp-env"
   create_eb_application = false
 
+  # The module's default is t3.micro (1 GiB, no swap). A Node 24 build stalled on it in UAT on 15 Dec 2026 and deployed in
+  # about 2 minutes on a t3.small (stacks/field-staff-portal/uat). Resize Production before the Node 24 change is promoted.
+  # The resize makes Elastic Beanstalk replace the Auto Scaling group, which drops the target group attachment until a
+  # second terraform apply, so apply twice and expect a short gap.
+  instance_type = "t3.small"
+
   # Plain configuration. Not secret, so it lives here where changes are reviewed in git.
   # Each backend address must end with a slash (the portal's API client depends on it).
   environment_properties = {
